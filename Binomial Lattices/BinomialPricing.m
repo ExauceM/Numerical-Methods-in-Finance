@@ -11,7 +11,11 @@ clear;
 disp(BinomialPrice(100, 100, 5, 20, 6, 2, 'call'));
 disp(BinomialPrice(100, 100, 5, 20, 6, 2, 'put'));
 disp(BinomialPrice(100, 100, 5, 20, 6, 100, 'call'));
-disp(BinomialPrice(100, 100, 5, 20, 6, 100, 'put'));   
+disp(BinomialPrice(100, 100, 5, 20, 6, 100, 'put')); 
+
+% Check Against Black Scholes:
+[call, put] = blsprice(100, 100, 0.05, 0.5, 0.20);
+disp([call, put]);
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Defining The Necessary Local Methods
