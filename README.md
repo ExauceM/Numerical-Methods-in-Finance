@@ -26,6 +26,17 @@ Option pricing on a recombining Cox–Ross–Rubinstein lattice: the stock moves
 
 **Inputs.** `BinomialPrice(S, K, r, sigma, T, n, optionType)` takes the rate and volatility in percent per year, time to expiry in months, the number of steps, and `'call'` or `'put'`.
 
+## Monte Carlo Simulation
+
+Simulating correlated asset returns to estimate portfolio behaviour. Correlation is introduced with the Cholesky decomposition Σ = LLᵀ: independent standard normals Z become correlated returns R = μ + LZ with covariance exactly Σ.
+
+| Method | Idea | Verified by | Code |
+|---|---|---|---|
+| Correlated multivariate normal returns | Independent normals transformed by the Cholesky factor of a 3-asset covariance matrix; portfolio returns as weighted sums | Simulated portfolio mean matches the exact value w·μ = 0.174; sample covariance of the simulated returns matches Σ | [CorrelatedNormals.m](Monte%20Carlo/CorrelatedNormals.m) |
+| Correlated multivariate t returns | Correlated normals stretched by a shared factor √(ν/W), with W ~ χ²(ν), giving fat tails and joint extreme moves across assets; scale matrix set to Σ(ν−2)/ν so the covariance still equals Σ | Same mean and covariance as the normal case, with a heavier tail of portfolio losses | [CorrelatedTDistibution.m](Monte%20Carlo/CorrelatedTDistibution.m) |
+
+**Why both.** The two simulations share the same means and covariance, so any difference between them comes from the shape of the distribution alone. The t-distribution's shared stretch factor produces tail dependence: extreme moves hit all assets at once, as in market crashes, which the normal model understates.
+
 ## Planned
 
 | Topic | Methods | Finance use |
@@ -35,8 +46,8 @@ Option pricing on a recombining Cox–Ross–Rubinstein lattice: the stock moves
 | Root finding | Bisection, Newton–Raphson | Implied volatility, bond yields |
 | Numerical integration | Trapezoidal rule, Simpson's rule | Option prices as expectations |
 | Finite differences | Numerical derivatives, PDE schemes | Greeks, Black–Scholes PDE |
-| Monte Carlo | Simulation, variance reduction | Path-dependent options |
+| Monte Carlo | Option pricing by simulation, variance reduction, Value at Risk | Path-dependent options, portfolio risk |
 
 ## Running the code
 
-Open a script in MATLAB and run it. Each script is self-contained, with its own local functions. The scripts use MATLAB R2024a or later, which allows local functions
+Open a script in MATLAB and run it. Each script is self-contained, with its own local functions. The scripts use MATLAB R2024a or later, which allows local functions anywhere in a script; on older versions, move the functions to the end of the file.
